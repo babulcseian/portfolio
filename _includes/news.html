@@ -129,8 +129,8 @@
   {% assign loc = item.location | strip %}
   {% assign l1u = item.link1_url | strip %}
   {% assign l2u = item.link2_url | strip %}
-  {% unless l1u == "" or l1u contains "://" %}{% assign c = l1u | slice: 0 %}{% if c != "/" %}{% assign l1u = l1u | prepend: "/" %}{% endif %}{% assign l1u = l1u | prepend: site.github.url %}{% endunless %}
-  {% unless l2u == "" or l2u contains "://" %}{% assign c = l2u | slice: 0 %}{% if c != "/" %}{% assign l2u = l2u | prepend: "/" %}{% endif %}{% assign l2u = l2u | prepend: site.github.url %}{% endunless %}
+  {% unless l1u == "" or l1u contains "://" %}{% assign c = l1u | slice: 0 %}{% if c != "/" %}{% assign l1u = l1u | prepend: "/" %}{% endif %}{% assign l1u = l1u | prepend: site.baseurl %}{% endunless %}
+  {% unless l2u == "" or l2u contains "://" %}{% assign c = l2u | slice: 0 %}{% if c != "/" %}{% assign l2u = l2u | prepend: "/" %}{% endif %}{% assign l2u = l2u | prepend: site.baseurl %}{% endunless %}
         {% assign img = item.image | strip %}
         {% assign hl = item.headline | downcase %}
         {% if hl contains "award" or hl contains "champion" %}{% assign art = "award" %}{% assign aico = "fas fa-trophy" %}{% assign alab = "Award" %}
@@ -142,7 +142,7 @@
         <div class="news-item" data-reveal>
           <div class="news-card">
             <div class="news-media{% if img contains 'Md-Babul' %} photo{% endif %}{% if img == "" %} is-art{% endif %}">
-              {% if img != "" %}<img src="{{ img | prepend: site.github.url }}" alt="{{ item.headline | strip | escape }}" data-zoom data-caption="{{ item.headline | strip | escape }}" loading="lazy">
+              {% if img != "" %}<img src="{{ img | prepend: site.baseurl }}" alt="{{ item.headline | strip | escape }}" data-zoom data-caption="{{ item.headline | strip | escape }}" loading="lazy">
               {% else %}<div class="news-art art-{{ art }}" aria-hidden="true"><i class="{{ aico }}"></i>{{ alab }}</div>{% endif %}
             </div>
             <div class="news-body">

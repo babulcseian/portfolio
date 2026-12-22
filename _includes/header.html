@@ -67,7 +67,7 @@
 <div class="site-nav-outer" id="site-nav-outer">
   <nav class="site-nav col-lg-8 mx-auto" role="navigation" aria-label="Main navigation">
 
-    <a class="site-nav-brand" href="{{ site.github.url }}/">{{ site.title }}</a>
+    <a class="site-nav-brand" href="{{ site.baseurl }}/">{{ site.title }}</a>
 
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
       onclick="var m=document.getElementById('nav-menu');var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open)">
@@ -77,16 +77,16 @@
     <div class="site-nav-links" id="nav-menu" >
       {% for item in site.data.settings.menu %}
         {% if item.name == "CV" %}
-          <a class="nav-cv" href="{{ site.github.url }}/publications/Md_Babul_Islam_CV_2023.pdf"
+          <a class="nav-cv" href="{{ site.baseurl }}/publications/Md_Babul_Islam_CV_2023.pdf"
              target="_blank" rel="noopener">CV</a>
         {% elsif item.name == "Services" %}
-          <a href="{{ site.github.url }}/services"
+          <a href="{{ site.baseurl }}/services"
             {% if page.url == "/services" or page.url == "/services/" %}class="active"{% endif %}>
             {{ item.name }}
           </a>
         {% else %}
           {% assign url_slash = item.url | append: "/" %}
-          <a href="{{ site.github.url }}{{ item.url }}"
+          <a href="{{ site.baseurl }}{{ item.url }}"
             {% if page.url == item.url or page.url == url_slash %}class="active"{% endif %}>
             {{ item.name }}
           </a>

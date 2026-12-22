@@ -109,7 +109,7 @@ function tutFilter(btn, cat){
   margin-bottom:1rem;display:flex;align-items:center;gap:.4rem">
   <span style="display:inline-block;width:4px;height:1.1rem;border-radius:2px;
     background:#2980b9;margin-right:.2rem"></span>
-  📚 Tutorials &amp; Technical Blog
+  Tutorials &amp; Technical Blog
 </h3>
 
 <p style="font-size:.92rem;color:#5d7a94;margin-bottom:1.2rem">
@@ -121,11 +121,11 @@ function tutFilter(btn, cat){
 <!-- Category filter -->
 <div class="tut-filter">
   <button class="tut-filter-btn active" onclick="tutFilter(this,'all')">All ({{ site.data.tutorials | size }})</button>
-  <button class="tut-filter-btn" onclick="tutFilter(this,'TinyML')">🧠 TinyML</button>
-  <button class="tut-filter-btn" onclick="tutFilter(this,'Smart Buildings')">🏢 Smart Buildings</button>
-  <button class="tut-filter-btn" onclick="tutFilter(this,'Federated Learning')">🔗 Federated Learning</button>
-  <button class="tut-filter-btn" onclick="tutFilter(this,'Deep Learning')">🤖 Deep Learning</button>
-  <button class="tut-filter-btn" onclick="tutFilter(this,'IoT')">📡 IoT</button>
+  <button class="tut-filter-btn" onclick="tutFilter(this,'TinyML')">TinyML</button>
+  <button class="tut-filter-btn" onclick="tutFilter(this,'Smart Buildings')">Smart Buildings</button>
+  <button class="tut-filter-btn" onclick="tutFilter(this,'Federated Learning')">Federated Learning</button>
+  <button class="tut-filter-btn" onclick="tutFilter(this,'Deep Learning')">Deep Learning</button>
+  <button class="tut-filter-btn" onclick="tutFilter(this,'IoT')">IoT</button>
 </div>
 
 <!-- Tutorial cards — rendered from _data/tutorials.yml -->
@@ -140,7 +140,7 @@ function tutFilter(btn, cat){
     <!-- Thumbnail -->
     {% if tut.image and tut.image != "" %}
       <img class="tut-thumb"
-           src="{{ site.github.url }}/assets/img/{{ tut.image_dir }}/{{ tut.image }}"
+           src="{{ site.baseurl }}/assets/img/{{ tut.image_dir }}/{{ tut.image }}"
            alt="{{ tut.title }}"
            onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <div class="tut-thumb-ph" style="display:none" aria-hidden="true">
@@ -157,7 +157,7 @@ function tutFilter(btn, cat){
       <span class="tut-cat">{{ tut.category }}</span>
       <div class="tut-title">{{ tut.title }}</div>
       <div class="tut-meta">
-        <span>📅 {{ tut.date }}</span>
+        <span>{{ tut.date }}</span>
         {% if tut.read_time %}<span>⏱ {{ tut.read_time }} read</span>{% endif %}
       </div>
       {% if tut.summary %}<div class="tut-summary">{{ tut.summary }}</div>{% endif %}
@@ -178,7 +178,7 @@ function tutFilter(btn, cat){
     <div class="tut-links">
       {% for lnk in tut.links %}
         <a class="tut-link-btn" href="{{ lnk.url }}" target="_blank" rel="noopener">
-          🔗 {{ lnk.text }}
+          {{ lnk.text }}
         </a>
       {% endfor %}
     </div>

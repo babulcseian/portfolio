@@ -30,7 +30,7 @@
 <div class="pub-item" data-type="{{ type }}" data-reveal>
   <article class="pub-card"{% if include.label != "" %} id="{{ include.label }}"{% endif %}>
     {% if fig != "" %}
-      <img class="pub-fig{% if p.fit == 'contain' %} contain{% endif %}" src="{{ fig | prepend: site.github.url }}" alt="" loading="lazy"
+      <img class="pub-fig{% if p.fit == 'contain' %} contain{% endif %}" src="{{ fig | prepend: site.baseurl }}" alt="" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <div class="pub-fig-ph" style="display:none" aria-hidden="true"><i class="far fa-image"></i></div>
     {% else %}

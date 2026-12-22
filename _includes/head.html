@@ -9,21 +9,22 @@
   <!-- Open Graph (for sharing links) -->
   <meta property="og:title" content="{{ page.title | default: site.title }}">
   <meta property="og:description" content="{{ site.description }}">
-  <meta property="og:image" content="{{ site.url }}/assets/img/Babul.jpg">
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/Babul.jpg">
   <meta property="og:type" content="website">
 
   <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
 
   <!-- Favicon — generated from profile photo -->
-  <link rel="icon" type="image/x-icon" href="{{ site.github.url }}/assets/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.github.url }}/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="{{ site.baseurl }}/assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/assets/apple-touch-icon.png">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="{{ site.github.url }}/assets/libs/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="{{ site.github.url }}/assets/css/main.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/libs/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/design.css?v={{ site.time | date: "%s" }}">
 
   <!-- Icons -->
-  <script defer src="{{ site.github.url }}/assets/libs/fontawesome/all.min.js"></script>
+  <script defer src="{{ site.baseurl }}/assets/libs/fontawesome/all.min.js"></script>
 </head>
