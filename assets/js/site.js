@@ -99,7 +99,7 @@
   function show(i, dir) {
     pos = (i + group.length) % group.length;
     var img = group[pos];
-    big.src = img.currentSrc || img.src;
+    big.src = img.getAttribute('data-full') || img.currentSrc || img.src;
     var t = caption(img); cap.textContent = t; cap.hidden = !t;
     count.textContent = group.length > 1 ? (pos + 1) + ' / ' + group.length : '';
     fig.classList.remove('slide-next', 'slide-prev', 'pop');
@@ -139,3 +139,4 @@
   });
   box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lb-close')) box.close(); });
 })();
+
