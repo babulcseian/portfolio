@@ -55,8 +55,8 @@ layout: default
 .hero-bio{}
 .hero-name{font-size:1.9rem;font-weight:900;color:#2c3e50;margin:0 0 .15rem;line-height:1.2}
 .hero-role{font-size:1rem;color:var(--blue);font-weight:700;margin-bottom:.9rem}
-.hero-bio p{font-size:.97rem;color:#34495e;line-height:1.75;margin:.6rem 0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.hero-bio a{hyphens:manual;-webkit-hyphens:manual;color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid var(--blue-light)}
+.hero-bio p{font-size:.97rem;color:#34495e;line-height:1.75;margin:.6rem 0;text-wrap:pretty}
+.hero-bio a{white-space:nowrap;hyphens:manual;-webkit-hyphens:manual;color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid var(--blue-light)}
 .hero-bio a:hover{color:#21618c}
 
 /* Research interest tags */
@@ -191,50 +191,48 @@ layout: default
 <!-- ── HERO ─────────────────────────────────────── -->
 <div class="hero">
 
-  <!-- Left column: photo + social links, in a card that stretches to
-       match the bio column's height automatically — add or remove
-       text on the right and this card resizes with it. -->
-  <div class="hero-photo-card" data-reveal>
-  <div class="hero-photo-wrap">
+  <!-- Top: round photo with text ring, name, role, location and profile links -->
+  <header class="hero-top" data-reveal>
     <!--
       PROFILE PHOTO: change the src below to your photo filename.
       File must be in assets/img/ with NO SPACES in the name.
-      e.g. src="{{ site.github.url }}/assets/img/your-photo.jpg"
     -->
-    <img class="hero-photo"
-         src="{{ site.github.url }}/assets/img/Babul.jpg"
-         alt="Md Babul Islam"
-         onerror="this.style.opacity='0.3'">
-
-    <!-- Social links — edit the href values in settings.yml or directly here -->
-    <div class="hero-social">
-      <a href="https://scholar.google.com/citations?user=Zaf5EhQAAAAJ" target="_blank" rel="noopener">
-        <span class="soc-icon"><i class="ai ai-google-scholar"></i></span> Google Scholar</a>
-      <a href="https://github.com/babulcseian" target="_blank" rel="noopener">
-        <span class="soc-icon"><i class="fab fa-github"></i></span> GitHub</a>
-      <a href="https://www.linkedin.com/in/babulcseian/" target="_blank" rel="noopener">
-        <span class="soc-icon"><i class="fab fa-linkedin"></i></span> LinkedIn</a>
-      <a href="https://orcid.org/0000-0003-1054-3036" target="_blank" rel="noopener">
-        <span class="soc-icon"><i class="fab fa-orcid"></i></span> ORCID</a>
-      <a href="https://www.webofscience.com/wos/author/record/AFA-6874-2022" target="_blank" rel="noopener">
-        <span class="soc-icon"><i class="ai ai-clarivate"></i></span> Web of Science</a>
-      <a href="{{ site.github.url }}/publications/Md_Babul_Islam_CV_2023.pdf" target="_blank" rel="noopener">
-        <span class="soc-icon"><i class="fas fa-file-alt"></i></span> Download CV</a>
+    <!-- Photo with a turning text ring. To change the ring text, edit the
+         textPath line below (keep it three times so it fills the circle). -->
+    <div class="hero-ring">
+      <svg class="ring-text" viewBox="0 0 260 260" role="img" aria-label="Tiny Artificial Intelligence">
+        <defs><path id="ring-path" d="M130,130 m-114,0 a114,114 0 1,1 228,0 a114,114 0 1,1 -228,0"/></defs>
+        <text><textPath href="#ring-path" textLength="712" lengthAdjust="spacing">Tiny Artificial Intelligence · Tiny Artificial Intelligence · Tiny Artificial Intelligence ·</textPath></text>
+      </svg>
+      <img class="hero-photo"
+           src="{{ site.baseurl }}/assets/img/Babul-round.jpg"
+           alt="Md Babul Islam"
+           data-zoom data-full="{{ site.baseurl }}/assets/img/Babul.jpg"
+           onerror="this.style.opacity='0.3'">
     </div>
-  </div>
+    <div class="hero-head">
+      <h1 class="hero-name">About Babul</h1>
+      <div class="hero-role">Research Fellow · ICAR-CNR</div>
+      <div class="hero-loc"><i class="fas fa-map-marker-alt"></i> Rende, Cosenza, Italy</div>
+      <div class="hero-social">
+        <a href="https://scholar.google.com/citations?user=Zaf5EhQAAAAJ" target="_blank" rel="noopener">
+          <span class="soc-icon"><i class="ai ai-google-scholar"></i></span> Google Scholar</a>
+        <a href="https://github.com/babulcseian" target="_blank" rel="noopener">
+          <span class="soc-icon"><i class="fab fa-github"></i></span> GitHub</a>
+        <a href="https://www.linkedin.com/in/babulcseian/" target="_blank" rel="noopener">
+          <span class="soc-icon"><i class="fab fa-linkedin"></i></span> LinkedIn</a>
+        <a href="https://orcid.org/0000-0003-1054-3036" target="_blank" rel="noopener">
+          <span class="soc-icon"><i class="fab fa-orcid"></i></span> ORCID</a>
+        <a href="https://www.webofscience.com/wos/author/record/AFA-6874-2022" target="_blank" rel="noopener">
+          <span class="soc-icon"><i class="ai ai-clarivate"></i></span> Web of Science</a>
+        <a href="{{ site.baseurl }}/publications/Md_Babul_Islam_CV_2023.pdf" target="_blank" rel="noopener">
+          <span class="soc-icon"><i class="fas fa-file-alt"></i></span> Download CV</a>
+      </div>
+    </div>
+  </header>
 
-  <!-- This spacer expands to fill any leftover height in the card,
-       pushing the footer below to the bottom — this is what makes
-       the card automatically match the bio column's length. -->
-  <div class="hero-card-spacer"></div>
-  <div class="hero-card-footer"><i class="fas fa-map-marker-alt"></i> Rende, Cosenza, Italy</div>
-  </div>
-
-  <!-- Right column: bio -->
+  <!-- Bio -->
   <div class="hero-bio" data-reveal>
-    <h1 class="hero-name">About Babul</h1>
-    <div class="hero-role">Research Fellow · ICAR-CNR</div>
-
     <p>A research enthusiast who completed his Ph.D. with a fully funded scholarship at the School of ICT,
       <a href="https://dottorato.dimes.unical.it/students/md-babul-islam">University of Calabria (Italy)</a>,
       and <a href="https://www.ucd.ie/">University College Dublin (Ireland)</a>.
@@ -262,6 +260,8 @@ layout: default
       </div>
     </div>
 
+    <div class="hero-more">
+    <div class="hero-story">
     <p>In his Ph.D., he worked on two real-world projects. The first, based in Italy, focused on smart building occupancy
       and indoor temperature prediction, including multi-step forecasting with Tiny AI models under resource constraints,
       using a real-time HVAC dataset from AEI Energia and the ICAR-CNR Smart Laboratory
@@ -272,6 +272,8 @@ layout: default
 
     <p>His Ph.D. tutors were <a href="https://www.icar.cnr.it/persone/guerrieri/">Dr. Antonio Guerrieri</a>, Raffaele Gravina,
       <a href="https://people.ucd.ie/declan.delaney">Declan Delaney</a> and Giancarlo Fortino.</p>
+
+    </div>
 
     <div class="current">
       <div class="cur-head">
@@ -294,13 +296,14 @@ layout: default
     <div class="proj-links">
       <a class="proj-link" href="https://github.com/babulcseian/babulcseian.github.io/blob/main/PhD%20Dataset/readme.md" target="_blank" rel="noopener"><i class="fas fa-database"></i> Dataset &amp; Code</a>
       <a class="proj-link" href="https://babulcseian.github.io/soil_sensors_data/" target="_blank" rel="noopener"><i class="fas fa-seedling"></i> Soil Sensors Project</a>
-      <a class="proj-link" href="{{ site.github.url }}/publications"><i class="fas fa-book-open"></i> Publications</a>
+      <a class="proj-link" href="{{ site.baseurl }}/publications"><i class="fas fa-book-open"></i> Publications</a>
     </div>
+    </div><!-- /hero-more -->
   </div>
 </div><!-- /hero -->
 
 <!-- SERVICES TEASER (hidden. To show it again, delete the first and the last line of this block)
-<a class="services-teaser" href="{{ site.github.url }}/services">
+<a class="services-teaser" href="{{ site.baseurl }}/services">
   <span> Babul's Project </span>
   <span class="services-chip">Journal Reviewer</span>
   <span class="services-chip">PC Member</span>
@@ -312,7 +315,7 @@ layout: default
 {% include projects.html %}
 
 <!-- ── LATEST NEWS ── -->
-<div class="sec-head" data-reveal><h2><span class="ico"><i class="fas fa-bullhorn"></i></span>Latest News</h2><a class="more-link" href="{{ site.github.url }}/news">All news <i class="fas fa-chevron-right" style="font-size:.7em"></i></a></div>
+<div class="sec-head" data-reveal><h2><span class="ico"><i class="fas fa-bullhorn"></i></span>Latest News</h2><a class="more-link" href="{{ site.baseurl }}/news">All news <i class="fas fa-chevron-right" style="font-size:.7em"></i></a></div>
 {% include news.html limit=5 %}
 
 <!-- ── MEMORIES ────────────────────────────────────
@@ -332,49 +335,49 @@ layout: default
   <div class="memories-grid" data-marquee data-rows="2" data-gallery data-reveal>
 
     <div class="mem-tile mem-wide">
-      <img src="{{ site.github.url }}/assets/img/Md-Babul-Islalam-Group.jpg"
+      <img src="{{ site.baseurl }}/assets/img/Md-Babul-Islalam-Group.jpg"
            alt="Group photo"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption"> Master's Graduation Group Captured at Huzhou University, China</span>
     </div>
 
     <div class="mem-tile">
-      <img src="{{ site.github.url }}/assets/img/Md-Babul-Con.jpg"
+      <img src="{{ site.baseurl }}/assets/img/Md-Babul-Con.jpg"
            alt="Conference"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption"> Master's Graduation at Huzhou University, China</span>
     </div>
 
     <div class="mem-tile">
-      <img src="{{ site.github.url }}/assets/img/ISLAM-MD-BABUL.jpg"
+      <img src="{{ site.baseurl }}/assets/img/ISLAM-MD-BABUL.jpg"
            alt="Graduation"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption">Graduation Day</span>
     </div>
 
     <!-- <div class="mem-tile mem-wide">
-      <img src="{{ site.github.url }}/assets/img/Unical-and-CNR.jpg"
+      <img src="{{ site.baseurl }}/assets/img/Unical-and-CNR.jpg"
            alt="UNICAL and CNR"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption">University of Calabria &amp; ICAR-CNR</span>
     </div> -->
 
     <div class="mem-tile">
-      <img src="{{ site.github.url }}/assets/img/Md-Babul-Islam-with-Prof.jpg"
+      <img src="{{ site.baseurl }}/assets/img/Md-Babul-Islam-with-Prof.jpg"
            alt="With Professor"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption">With My PhD Tutors at Unical</span>
     </div>
 
     <div class="mem-tile">
-      <img src="{{ site.github.url }}/assets/img/Md-Babul-Islam-Lab.jpg"
+      <img src="{{ site.baseurl }}/assets/img/Md-Babul-Islam-Lab.jpg"
            alt="Lab"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption">SPEME Lab at EWSN Conference</span>
     </div>
 
     <!-- <div class="mem-tile">
-      <img src="{{ site.github.url }}/assets/img/Babul-Mosabber.jpg"
+      <img src="{{ site.baseurl }}/assets/img/Babul-Mosabber.jpg"
            alt="With colleague"
            onerror="this.parentElement.style.display='none'">
       <span class="mem-caption">With a Colleague</span>

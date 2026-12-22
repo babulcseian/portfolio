@@ -71,7 +71,7 @@ layout: default
 </style>
 
 <div class="work-hero">
-  <div class="work-hero-icon">💼</div>
+  <div class="work-hero-icon"></div>
   <div class="work-hero-text">
     <h2>Work Experience</h2>
     <p>Academic teaching and industrial research roles across Bangladesh, China, and Italy.</p>
@@ -79,17 +79,17 @@ layout: default
 </div>
 
 <!-- ── Academic Work ── -->
-<div class="work-section-title">🎓 Academic Work</div>
+<div class="work-section-title">Academic Work</div>
 {% assign academic_items = site.data.work | where: "category", "academic" %}
 {% for item in academic_items %}
 <div class="work-card">
-  <div class="work-icon academic">🏫</div>
+  <div class="work-icon academic"></div>
   <div class="work-info">
     <h3>{{ item.institution }}</h3>
     <div class="work-role">{{ item.role }}</div>
     <div class="work-meta">
       <span class="work-period">{{ item.period }}</span>
-      <span class="work-loc">📍 {{ item.location }}</span>
+      <span class="work-loc">{{ item.location }}</span>
     </div>
     <ul class="work-bullets">
       {% assign bullets = item.details | split: "|" %}
@@ -100,17 +100,17 @@ layout: default
 {% endfor %}
 
 <!-- ── Industrial Work ── -->
-<div class="work-section-title">🏢 Industrial &amp; Research Work</div>
+<div class="work-section-title">Industrial &amp; Research Work</div>
 {% assign industrial_items = site.data.work | where: "category", "industrial" %}
 {% for item in industrial_items %}
 <div class="work-card">
-  <div class="work-icon industrial">⚙️</div>
+  <div class="work-icon industrial"></div>
   <div class="work-info">
     <h3>{{ item.institution }}</h3>
     <div class="work-role">{{ item.role }}</div>
     <div class="work-meta">
       <span class="work-period">{{ item.period }}</span>
-      <span class="work-loc">📍 {{ item.location }}</span>
+      <span class="work-loc">{{ item.location }}</span>
     </div>
     <ul class="work-bullets">
       {% assign bullets = item.details | split: "|" %}
