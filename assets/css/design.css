@@ -267,7 +267,7 @@
 .dv .hero-role{font-size:1.15rem;margin:0}
 .dv .hero-loc{color:var(--muted);font-weight:600;font-size:.95rem;margin-top:.25rem}
 .dv .hero-loc :is(i,svg){width:1.1rem;margin-right:.35rem;text-align:center}
-.dv .hero-head .hero-social{display:grid;grid-template-columns:repeat(3,max-content);gap:.65rem 2.4rem;width:auto;max-width:none;
+.dv .hero-head .hero-social{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:.65rem 1.2rem;width:auto;max-width:36rem;
   border-top:1px solid var(--rule);margin-top:1.1rem;padding-top:1rem}
 .dv .hero-head .hero-social a{display:flex;align-items:center;gap:.55rem;border:0;padding:0;width:auto;font-size:.95rem;white-space:nowrap}
 .dv .hero-head .hero-social a .soc-icon{display:inline-flex;justify-content:center;width:1.15rem;flex:none}
@@ -280,7 +280,6 @@
 .dv .hero-story p:first-child{margin-top:0}
 .dv .hero-more .current{grid-column:2;grid-row:1/span 2;margin:0;padding-top:0;border-top:0}
 .dv .hero-more .proj-links{grid-column:1;margin-top:0}
-@media(max-width:900px){.dv .hero-head .hero-social{grid-template-columns:repeat(2,max-content)}}
 @media(max-width:760px){
   .dv .hero-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.2rem}
   .dv .hero-ring{width:230px;height:230px}
