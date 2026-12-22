@@ -1,5 +1,5 @@
 url: "https://babulcseian.github.io" # the base hostname & protocol for your site
-baseurl: ""                          # leave empty for a user site (username.github.io)
+baseurl: "/portfolio"                 # must match the repository name (/repository-name)
 title: "Md Babul Islam"
 description: "Md Babul Islam, Research Fellow at ICAR-CNR (Italy). TinyML, edge AI, digital twins, smart buildings and smart agriculture."
 lang: en

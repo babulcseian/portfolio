@@ -1,5 +1,7 @@
-# babulcseian.github.io
-Personal webpage or portfolio.
+# portfolio
+Personal academic website of Md Babul Islam: https://babulcseian.github.io/portfolio/
+
+To rename the repository, also change `baseurl` in `_config.yml` to the new name.
 
 # Files in the main path
  * **_config.yml** : main settings of the webpage (url, name, description).
